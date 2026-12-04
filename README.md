@@ -1,17 +1,17 @@
 # 🔗 URL Shortener API
 
-API REST de raccourcissement d'URLs : génère un code court unique pour n'importe quelle URL, gère la redirection automatique, et suit le nombre de clics par lien.
+A REST API that shortens URLs: it generates a unique short code for any URL, redirects visitors automatically, and tracks the number of clicks per link.
 
-**🔗 Démo en ligne :** https://url-shortener-api-9fj8.onrender.com/docs
+**🔗 Live demo:** https://url-shortener-api-9fj8.onrender.com/docs
 
-## 🚀 Points forts
+## 🚀 Highlights
 
-- Génération de code court unique (collision gérée automatiquement)
-- Redirection HTTP native (307) vers l'URL d'origine
-- Suivi du nombre de clics par lien
-- Séparation claire entre routes protégées (création, stats) et route publique (redirection)
-- API sécurisée par clé API (`X-API-Key`) sur les endpoints sensibles
-- Testé automatiquement, conteneurisé, déployé en production
+- Unique short code generation (collisions handled automatically)
+- Native HTTP redirect (307) to the original URL
+- Click counting per link
+- Clear split between protected routes (creation, stats) and the public redirect route
+- API secured with an API key (`X-API-Key` header) on sensitive endpoints
+- Automated tests, containerized, deployed in production
 
 ## 🛠️ Stack
 
@@ -19,40 +19,40 @@ FastAPI · PostgreSQL · SQLAlchemy · Pydantic · Pytest · Docker · Render
 
 ## 📡 Endpoints
 
-| Méthode | Endpoint | Auth | Description |
+| Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| GET | `/health` | Non | Statut de l'API |
-| POST | `/shorten` | Oui | Crée un lien raccourci |
-| GET | `/{code}` | Non | Redirige vers l'URL d'origine |
-| GET | `/stats/{code}` | Oui | Statistiques d'un lien (clics, date, URL d'origine) |
+| GET | `/health` | No | API status |
+| POST | `/shorten` | Yes | Create a short link |
+| GET | `/{code}` | No | Redirect to the original URL |
+| GET | `/stats/{code}` | Yes | Link statistics (clicks, creation date, original URL) |
 
 ```bash
 curl -X POST "https://url-shortener-api-9fj8.onrender.com/shorten" \
-  -H "x-api-key: VOTRE_CLE_API" \
+  -H "x-api-key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"original_url": "https://example.com/un-tres-long-lien"}'
+  -d '{"original_url": "https://example.com/a-very-long-link"}'
 ```
 
 ```json
 {
   "short_code": "O4VsrZ",
-  "original_url": "https://example.com/un-tres-long-lien",
+  "original_url": "https://example.com/a-very-long-link",
   "click_count": 0,
   "created_at": "2026-11-01T22:54:33.013102"
 }
 ```
 
-## ⚙️ Démarrage rapide
+## ⚙️ Quick start
 
 ```bash
 git clone https://github.com/mohyieddine-kamal/url-shortener-api.git
 cd url-shortener-api
 pip install -r requirements.txt
-# .env : DATABASE_URL, API_KEY
+# .env: DATABASE_URL, API_KEY
 uvicorn main:app --reload
 ```
 
-Ou avec Docker, sans rien installer :
+Or with Docker, without installing anything:
 ```bash
 docker compose up --build
 ```
@@ -63,6 +63,6 @@ docker compose up --build
 python3 -m pytest
 ```
 
-## 🔮 Améliorations futures
+## 🔮 Future work
 
-Statistiques avancées (clics par jour, géolocalisation), expiration automatique des liens, interface web pour gérer ses liens sans passer par l'API.
+Advanced statistics (clicks per day, geolocation), automatic link expiration, and a web interface to manage links without calling the API.
