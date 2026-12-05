@@ -79,3 +79,10 @@ def test_stats_code_not_found():
     with get_client() as client:
         response = client.get("/stats/nope", headers=HEADERS)
     assert response.status_code == 404
+
+
+def test_root_redirects_to_docs():
+    with get_client() as client:
+        response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
