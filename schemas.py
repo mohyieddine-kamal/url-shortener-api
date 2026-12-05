@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, HttpUrl
+from pydantic import BaseModel, ConfigDict, HttpUrl
 
 
 class URLCreate(BaseModel):
@@ -8,10 +8,9 @@ class URLCreate(BaseModel):
 
 
 class URLOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     short_code: str
     original_url: HttpUrl
     click_count: int
     created_at: datetime
-
-    class Config:
-        from_attributes = True
